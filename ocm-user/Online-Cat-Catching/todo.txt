@@ -1,0 +1,3 @@
+//TODO redis可以做热门猫排行榜。
+//TODO redis可以多线程锁(管理员发布猫)。
+//TODO redis可以缓存数据大屏的统计数据。

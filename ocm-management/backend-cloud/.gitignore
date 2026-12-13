@@ -1,0 +1,12 @@
+# 编译产物打包文件
+target/
+
+*.class
+*.jar
+*.war
+
+#idea
+idea/
+
+#本地配置
+#**/application.yml

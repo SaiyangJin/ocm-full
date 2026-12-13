@@ -1,0 +1,83 @@
+package com.heima.ocmcatmanagement.service.impl;
+
+
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.heima.ocmcatmanagement.domain.dto.AdminCatDTO;
+import com.heima.ocmcatmanagement.domain.dto.AdminDTO;
+import com.heima.ocmcatmanagement.domain.vo.CatAdminVO;
+import com.heima.ocmcatmanagement.entity.CatAdmin;
+import com.heima.ocmcatmanagement.entity.Result;
+import com.heima.ocmcatmanagement.mapper.CatAdminMapper;
+import com.heima.ocmcatmanagement.service.ICatAdminService;
+import com.heima.ocmcatmanagement.utils.AdminHolder;
+import jakarta.annotation.Resource;
+import org.springframework.beans.BeanUtils;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.UUID;
+
+/**
+ * <p>
+ *  服务实现类
+ * </p>
+ *
+ * @author computer114514
+ * @since 2026-04-12
+ */
+@Service
+public class CatAdminServiceImpl extends ServiceImpl<CatAdminMapper, CatAdmin> implements ICatAdminService {
+    @Resource
+    private AdminHolder adminHolder;
+    @Resource
+    private CatAdminMapper catAdminMapper;
+
+
+    @Override
+    public Result addCat(AdminCatDTO adminCatDTO) {
+        String imageUrl = adminCatDTO.getImageUrl();
+        String name = adminCatDTO.getName();
+        //1,记录下当前管理员
+        AdminDTO adminDTO = adminHolder.getAdminDTO();
+        Long curAdmin = adminDTO.getId();
+        //2,创建catadmin，并插入数据库
+        CatAdmin catAdmin = new CatAdmin();
+        //2.5猫id随机生成。低并发就很简单了。
+        long now = System.currentTimeMillis();
+        String prefix = UUID.randomUUID().toString().replace("-", "").substring(0, 6);
+        String catId = prefix + now;
+        catAdmin.setCatId(catId);
+        catAdmin.setName(name);
+        catAdmin.setImageUrl(imageUrl);
+        catAdmin.setCreateBy(curAdmin);
+        //2.7插入数据库
+        catAdminMapper.insert(catAdmin);
+        //3,返回
+        return Result.success();
+    }
+
+    /**
+     * 获取随机的猫
+     * @return
+     */
+//    @Override
+//    public Result getRandomCat() {
+//        //0，查出cat个数。依据这个取中间一位。
+//        Long count = catAdminMapper.selectCount(new LambdaQueryWrapper<CatAdmin>().ne(CatAdmin::getIsDeleted, true));
+//        if(count==null){
+//            return Result.success();
+//        }
+//        //1,随机生成一位数字0-99.
+//        long offset=(long)(Math.random()*count);
+//        //2,拼贴limit num 1；偏移num取1位。
+//        LambdaQueryWrapper<CatAdmin> last = new LambdaQueryWrapper<CatAdmin>().last("limit " + offset + ",1");
+//        CatAdmin catAdmin = getOne(last);
+//        //3,不敏感的VO
+//        CatAdminVO catAdminVO = BeanUtil.copyProperties(catAdmin, CatAdminVO.class);
+//        return Result.success(catAdminVO);
+//    }
+
+}

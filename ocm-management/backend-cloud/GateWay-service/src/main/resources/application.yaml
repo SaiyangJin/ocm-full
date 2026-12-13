@@ -1,0 +1,14 @@
+server:
+  port: 8081
+socm:
+  mysql:
+    host: localhost
+    port: 3306
+    database: cat_catcher
+  redis:
+    host: 192.168.100.128
+    port: 6379
+    database: 4
+feign:
+  okhttp:
+    enabled: true

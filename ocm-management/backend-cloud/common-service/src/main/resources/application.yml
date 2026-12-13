@@ -1,0 +1,8 @@
+ocm:
+  jwt:
+    secret: this-is-my-jwt-secret-which-is-very-valuable
+    expiration: 1600000000
+feign:
+  okhttp:
+    enabled: true
+

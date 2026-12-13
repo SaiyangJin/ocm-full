@@ -1,0 +1,18 @@
+# --- IDE ---
+.idea/
+.vscode/
+*.iml
+
+# --- Java / Maven ---
+target/
+*.class
+*.log
+
+# --- Node / 前端 ---
+node_modules/
+dist/
+npm-debug.log*
+
+# --- OS ---
+.DS_Store
+Thumbs.db

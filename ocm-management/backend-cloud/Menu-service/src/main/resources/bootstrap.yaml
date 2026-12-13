@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: socm-menu-service
+  cloud:
+    nacos:
+      server-addr: 192.168.100.128:8848
+      config:
+        file-extension: yaml
+        shared-configs:
+          - data-id: socm-shared-log.yaml
+          - data-id: socm-shared-mp.yaml
+          - data-id: socm-shared-redis.yaml
+          - data-id: socm-shared-jdbc.yaml
+  profiles:
+    active: local

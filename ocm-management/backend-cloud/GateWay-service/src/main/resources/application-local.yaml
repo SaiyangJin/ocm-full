@@ -1,0 +1,6 @@
+socm:
+  mysql:
+    username: root
+    password: root
+  redis:
+    password: 123321

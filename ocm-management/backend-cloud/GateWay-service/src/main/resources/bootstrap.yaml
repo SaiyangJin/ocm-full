@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: socm-gateway-service
+  cloud:
+    nacos:
+      server-addr: 192.168.100.128:8848
+      config:
+        file-extension: yaml
+        shared-configs:
+          - data-id: socm-shared-log.yaml
+          - data-id: socm-shared-mp.yaml
+          - data-id: socm-shared-redis.yaml
+          - data-id: socm-shared-jdbc.yaml
+    gateway:
+      routes:
+        - id: socm-admin-service
+          #服务名称
+          uri: lb://socm-admin-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/admin/**
+        - id: socm-menu-service
+          #服务名称
+          uri: lb://socm-menu-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/menu/**
+        - id: socm-normal-cat-service
+          #服务名称
+          uri: lb://socm-normal-cat-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/catAdmin/**
+        - id: socm-image-category-service
+          #服务名称
+          uri: lb://socm-image-category-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/imageCategory/**
+        - id: socm-image-service
+          #服务名称
+          uri: lb://socm-image-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/image/**
+        - id: socm-notice-service
+          #服务名称
+          uri: lb://socm-notice-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/notice/**
+        - id: socm-role-service
+          #服务名称
+          uri: lb://socm-role-service
+          #服务地址
+          predicates:
+            #什么样的请求发到这个服务
+            - Path=/role/**
+
+  profiles:
+    active: local
+
+

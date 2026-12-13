@@ -1,0 +1,30 @@
+server:
+  port: 28082
+socm:
+  mysql:
+    host: localhost
+    port: 3306
+    database: cat_catcher
+  redis:
+    host: 192.168.100.128
+    port: 6379
+    database: 4
+
+
+feign:
+  okhttp:
+    enabled: true
+
+## Knife4j 配置
+#knife4j:
+#  enable: true # 开启增强功能
+#  setting:
+#    language: zh_cn # 设置语言为中文
+#
+## SpringDoc 配置 (OpenAPI 3)
+#springdoc:
+#  api-docs:
+#    path: /v3/api-docs # 默认路径
+#  swagger-ui:
+#    path: /swagger-ui.html
+
