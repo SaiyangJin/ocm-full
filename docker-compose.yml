@@ -1,0 +1,82 @@
+services:
+  ocm-backend:
+    build:
+      context: ./ocm-management/backend-boot
+      dockerfile: Dockerfile
+    container_name: ocm-backend
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - ocm
+
+  ocm-frontend:
+    # 使用外部已构建好的 nginx 镜像，前端静态文件通过数据卷挂载
+    image: nginx:1.27.5
+    container_name: ocm-frontend
+    ports:
+      - "80:80"
+    volumes:
+      # 相对路径，基于本 docker-compose.yml 所在目录
+      - ./ocm-management/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./ocm-management/frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - ocm-backend
+    restart: unless-stopped
+    networks:
+      - ocm
+
+  redis:
+    image: redis:5.0.14
+    container_name: redis
+    ports:
+      - "6379:6379"
+    # requirepass 必须通过指令设置，不能通过环境变量设置
+    command: redis-server --requirepass 123456
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - ocm
+
+  mysql:
+    image: mysql:8.4.7
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cat_catcher
+    volumes:
+      # 数据持久化：放在命名卷里，容器重建不丢数据
+      - mysql-data:/var/lib/mysql
+      # 数据目录为空（首次启动）时，自动执行 init 目录下的 .sql / .sh 脚本
+      - ./init:/docker-entrypoint-initdb.d:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    # 等 MySQL 真正可用后，backend 再启动
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - ocm
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  ocm:
+    external: true

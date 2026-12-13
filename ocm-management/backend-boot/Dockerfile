@@ -7,11 +7,11 @@ WORKDIR /app
 #把当前目录下的jar包拷贝到容器里面
 #第一个参数是相对于docker-compose.yml下的context的，没有docker-compose默认为当前目录
 #有docker-compose必须相对于docker-compose里配置的context
-COPY OCM-backend/target/*.jar /app/app.jar
+COPY target/*.jar /app/app.jar
 
 #这个端口只起到一个契约作用，告诉开发者默认他应该在哪个端口，但并不指定端口
-#他没有"用"，只是个标签，写给人看的，告诉别人这个应用默认应该跑在8080
-EXPOSE 8080
+#他没有"用"，只是个标签，写给人看的，告诉别人这个应用默认应该跑在8081
+EXPOSE 8081
 
 #设置入口，执行jar包
 ENTRYPOINT ["java","-jar","/app/app.jar"]
